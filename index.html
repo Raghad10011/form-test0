@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>اكتشف نوعك الإبداعي</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600&display=swap');
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: #f7f8fa;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+h1 {
+  color: #000;
+  font-size: 36px;
+  margin-bottom: 30px;
+  font-weight: 600;
+}
+
+form {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: right;
+}
+
+.question {
+  background: #fff;
+  padding: 20px 25px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  border: 1px solid #e5e7eb;
+}
+
+.question p {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #333;
+  font-weight: bold;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 12px;
+  border-radius: 10px;
+  background: #f9fafb;
+  border: 1px solid #ddd;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+label:hover {
+  background: #eef2ff;
+  border-color: #0d6efd;
+}
+
+input[type="radio"] {
+  accent-color: #0d6efd;
+  transform: scale(1.2);
+}
+
+button {
+  background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+  color: white;
+  padding: 12px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-top: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+.result-card {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+width: fit-content;
+height: fit-content;
+padding : 5px;
+margin: 40px auto;
+border-radius: 25px;
+text-align: center;
+display: none;
+background: rgba(255,255,255,0.15);
+box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+border: 2px solid #999; / هذا السطر مسؤول عن ظهور الإطار الأبيض /
+overflow: hidden;
+}
+
+.result-card img {
+display: block;
+width: 500;
+max-width: 400;
+height: auto;
+max-height: 500px; / زيادة الحد الأقصى للارتفاع */
+object-fit: contain;
+border-radius: 15px;
+margin-top: 10px;
+margin-bottom: 10px;
+}
+ 
+/* ألوان النص لكل شخصية */
+.result-card.إداري h3 { color: rgba(135,206,250,1); }
+.result-card.مصور h3 { color: rgba(165,42,42,1); }
+.result-card.مصمم h3 { color: rgba(255,192,203,1); }
+.result-card.كاتب h3 { color: rgba(255,255,0,1); }
+.result-card.إعداد h3 { color: rgba(128,128,128,1); }
+.result-card.ممثل h3 { color: rgba(70,130,180,1); }
+
+.error-msg {
+  color: red;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: normal;
+}
+</style>
+</head>
+<body>
+
+<h1>اكتشف نوعك الإبداعي</h1>
+
+<form id="quizForm">
+
+<div class="question">
+<p>1. لما تبدأ مشروع جديد، أول شيء يخطر على بالك:</p>
+<label><input type="radio" name="q1" value="إداري"> 📋 كيف نوزع المهام ونرتب العمل</label>
+<label><input type="radio" name="q1" value="مصمم"> 🎨 كيف بيكون شكل وتصميم العمل</label>
+<label><input type="radio" name="q1" value="ممثل"> 🎤 كيف نوصل الفكرة أمام الجمهور</label>
+<label><input type="radio" name="q1" value="إعداد"> 📚 كيف نرتب المحتوى والمصادر</label>
+<label><input type="radio" name="q1" value="كاتب"> ✍️ كيف نكتب القصة أو النص</label>
+<label><input type="radio" name="q1" value="مصور"> 📷 كيف نصور ونوثق العمل</label>
+</div>
+
+<div class="question">
+<p>2. أكثر جزء تحبه في أي فعالية أو مشروع:</p>
+<label><input type="radio" name="q2" value="إداري"> 📋 وضع خطة واضحة للجميع</label>
+<label><input type="radio" name="q2" value="مصمم"> 🎨 اختيار الألوان والخطوط</label>
+<label><input type="radio" name="q2" value="ممثل"> 🎤 التفاعل مع الجمهور</label>
+<label><input type="radio" name="q2" value="إعداد"> 📚 تجهيز المعلومات والمحتوى</label>
+<label><input type="radio" name="q2" value="كاتب"> ✍️ صياغة العبارات المؤثرة</label>
+<label><input type="radio" name="q2" value="مصور"> 📷 التقاط الصور أو الفيديو</label>
+</div>
+
+<div class="question">
+<p>3. لما يصير ضغط وقت، غالبًا أنت:</p>
+<label><input type="radio" name="q3" value="إداري"> 📋 تدير الجدول وتوزع المهام</label>
+<label><input type="radio"name="q3" value="مصمم"> 🎨 تطلع تصميم سريع وجذاب</label>
+<label><input type="radio" name="q3" value="ممثل"> 🎤 تحفّز الفريق وتضفي جو ممتع</label>
+<label><input type="radio" name="q3" value="إعداد"> 📚 تراجع التفاصيل وتكمل النواقص</label>
+<label><input type="radio" name="q3" value="كاتب"> ✍️ تكتب الرسائل أو النصوص بسرعة</label>
+<label><input type="radio" name="q3" value="مصور"> 📷 تلتقط لقطات حاسمة</label>
+</div>
+
+<div class="question">
+<p>4. أي نشاط في الجامعة تحس يحمسك أكثر:</p>
+<label><input type="radio" name="q4" value="إداري"> 📋 إدارة المشاريع أو القيادة</label>
+<label><input type="radio" name="q4" value="مصمم"> 🎨 الرسم والتصميم</label>
+<label><input type="radio" name="q4" value="ممثل"> 🎤 المسرح أو الإلقاء</label>
+<label><input type="radio" name="q4" value="إعداد"> 📚 البحث وجمع المعلومات</label>
+<label><input type="radio" name="q4" value="كاتب"> ✍️ الكتابة الإبداعية</label>
+<label><input type="radio" name="q4" value="مصور"> 📷 التصوير والفنون البصرية</label>
+</div>
+
+<div class="question">
+<p>5. لما تحضر فيلم أو فعالية، أكثر شيء يلفت انتباهك:</p>
+<label><input type="radio" name="q5" value="إداري"> 📋 تنظيم وترتيب الحدث</label>
+<label><input type="radio" name="q5" value="مصمم"> 🎨 تصميم المشهد والألوان</label>
+<label><input type="radio" name="q5" value="ممثل"> 🎤 أداء الشخصيات</label>
+<label><input type="radio" name="q5" value="إعداد"> 📚 تسلسل الأحداث والمعلومات</label>
+<label><input type="radio" name="q5" value="كاتب"> ✍️ الحوار والكلمات</label>
+<label><input type="radio" name="q5" value="مصور"> 📷 جودة التصوير وزواياه</label>
+</div>
+
+<div class="question">
+<p>6. أكثر أداة أو برنامج تحسها ضرورية لك:</p>
+<label><input type="radio" name="q6" value="إداري"> 📋 برنامج جداول أو إدارة مهام</label>
+<label><input type="radio" name="q6" value="مصمم"> 🎨 فوتوشوب أو كانفا</label>
+<label><input type="radio" name="q6" value="ممثل"> 🎤 مايكروفون أو معدات أداء</label>
+<label><input type="radio" name="q6" value="إعداد"> 📚 إكسل أو جوجل درايف</label>
+<label><input type="radio" name="q6" value="كاتب"> ✍️ برنامج كتابة</label>
+<label><input type="radio" name="q6" value="مصور"> 📷 كاميرا أو تطبيق تصوير</label>
+</div>
+
+<div class="question">
+<p>7. أكثر جملة تعبر عنك:</p>
+<label><input type="radio" name="q7" value="إداري"> 📋 النجاح في التنظيم</label>
+<label><input type="radio" name="q7" value="مصمم"> 🎨 الفكرة شكلها أهم</label>
+<label><input type="radio" name="q7" value="ممثل"> 🎤 أهم شيء الحضور والتأثير</label>
+<label><input type="radio" name="q7" value="إعداد"> 📚 التفاصيل تصنع الفرق</label>
+<label><input type="radio" name="q7" value="كاتب"> ✍️ الكلمة أقوى من الصورة</label>
+<label><input type="radio" name="q7" value="مصور"> 📷 الصورة تحكي القصة</label>
+</div>
+
+<button type="button" onclick="calculateResult()">عرض النتيجة</button>
+</form>
+
+<div class="result-card" id="result"></div>
+
+<script>
+const images = {
+  "إعداد": "https://i.imgur.com/KMDCl04.png",
+  "مصور": "https://i.imgur.com/Gu4RdCi.png",
+  "ممثل": "https://i.imgur.com/pGrrXhs.png",
+  "إداري": "https://i.imgur.com/CmfbyUa.png",
+  "كاتب": "https://i.imgur.com/ca5z6O0.png",
+  "مصمم": "https://i.imgur.com/Nh7B3Uo.png"
+};
+
+const descriptions = {
+  "إعداد": "تحب تجهيز المحتوى وجمع المعلومات والتأكد من دقة التفاصيل.",
+  "مصور": "تلتقط اللحظات المميزة وتحولها لصور تحكي القصة.",
+  "ممثل": "تحب التفاعل مع الناس والتأثير فيهم بالحضور والكاريزما.",
+  "إداري": "تحب التنظيم وتوزيع المهام، قائد بالفطرة وتعرف تدير أي مشروع بكفاءة.",
+  "كاتب": "تعبر بالكلمات بطريقة مؤثرة وتعرف تصيغ الرسائل بشكل جذاب.",
+  "مصمم": "عندك عين فنية وتحب تهتم بالتفاصيل الجمالية والألوان."
+};
+
+const resultTexts = {
+  "إعداد": "نتيجتك: الشخصية الإعدادية",
+  "مصور": "نتيجتك: الشخصية المصورة",
+  "ممثل": "نتيجتك: الشخصية الممثلة",
+  "إداري": "نتيجتك: الشخصية الإدارية",
+  "كاتب": "نتيجتك: الشخصية الكاتبة",
+  "مصمم": "نتيجتك: الشخصية المصممة"
+};
+
+function calculateResult() {
+  const form = document.getElementById('quizForm');
+  const questions = document.querySelectorAll('.question');
+  let allAnswered = true;
+
+  // إزالة التنبيهات السابقة
+  questions.forEach(q => {
+    q.style.border = "1px solid #e5e7eb";
+    let errorMsg = q.querySelector('.error-msg');
+    if (errorMsg) errorMsg.remove();
+  });
+
+  // التحقق من كل سؤال
+  questions.forEach((q, index) => {
+    const name = `q${index + 1}`;
+    const checked = form.querySelector(`input[name="${name}"]:checked`);
+    if (!checked) {
+      allAnswered = false;
+      q.style.border = "2px solid red";
+      const msg = document.createElement('div');
+      msg.classList.add('error-msg');
+      msg.textContent = "الرجاء الإجابة على هذا السؤال";
+      q.appendChild(msg);
+    }
+  });
+
+  if (!allAnswered) return;
+
+  const formData = new FormData(form);
+  const answers = Array.from(formData.values());
+
+  const scores = { "إعداد":0, "مصور":0, "ممثل":0, "إداري":0, "كاتب":0, "مصمم":0 };
+  answers.forEach(ans => { if (scores.hasOwnProperty(ans)) scores[ans]++; });
+
+  const maxScore = Math.max(...Object.values(scores));
+  const winners = Object.keys(scores).filter(key => scores[key] === maxScore);
+  const winner = winners[0];
+
+  const resultDiv = document.getElementById('result');
+  // **تم تصحيح هذه السطور لإضافة الفئة بشكل صحيح**
+  resultDiv.className = `result-card ${winner}`;
+  resultDiv.innerHTML = `
+    <h3>${resultTexts[winner]}</h3>
+    <p>${descriptions[winner]}</p>
+    <img src="${images[winner]}" alt="${winner}">
+  `;
+  resultDiv.style.display = 'block';
+}
+</script>
+</body>
+</html>
